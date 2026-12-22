@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="todo-card" aria-labelledby="app-title">
+      <header class="todo-header">
+        <div class="title-row">
+          <span class="app-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </span>
+          <h1 id="app-title">Tasks</h1>
+        </div>
+        <p class="subtitle">Organize your day. Saved automatically in your browser.</p>
+      </header>
+
+      <form id="todo-form" class="todo-form" novalidate>
+        <div class="input-group">
+          <label for="task-input" class="sr-only">Add a new task</label>
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            placeholder="What needs to be done?"
+            autocomplete="off"
+            maxlength="200"
+            aria-describedby="input-error"
+          >
+          <button type="submit" class="add-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add</span>
+          </button>
+        </div>
+        <p id="input-error" class="input-error" role="alert" aria-live="polite" hidden></p>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+        <p id="task-count" class="task-count" aria-live="polite">0 tasks left</p>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-label="Task list"></ul>
+      <p id="empty-state" class="empty-state" hidden></p>
+
+      <footer class="todo-footer">
+        <span class="storage-note">Stored locally via <code>localStorage</code></span>
+        <button type="button" id="clear-completed" class="clear-btn" disabled>Clear completed</button>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
